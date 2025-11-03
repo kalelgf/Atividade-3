@@ -169,7 +169,7 @@ app.get('/wait-time/:attraction_id', (req, res) => {
   });
 });
 
-// GET /wait-times - Retorna todos os tempos de espera (endpoint extra útil)
+// GET /wait-times - Retorna todos os tempos de espera
 app.get('/wait-times', (req, res) => {
   db.all('SELECT * FROM wait_times', [], (err, waitTimes) => {
     if (err) {

@@ -69,26 +69,25 @@ app.post('/tickets', (req, res) => {
       });
     }
     uses_left = uses;
-  } else if (ticket_type === 'daily') {
+  } 
+  else if (ticket_type === 'daily') {
     const tomorrow = new Date(now);
     tomorrow.setDate(tomorrow.getDate() + 1);
     expiration_date = tomorrow.toISOString();
-  } else if (ticket_type === 'annual') {
+  } 
+  else if (ticket_type === 'annual') {
     const nextYear = new Date(now);
     nextYear.setFullYear(nextYear.getFullYear() + 1);
     expiration_date = nextYear.toISOString();
   }
 
-  const query = `
-    INSERT INTO tickets (user_id, ticket_type, expiration_date, uses_left) 
-    VALUES (?, ?, ?, ?)
-  `;
-
+  const query = `INSERT INTO tickets (user_id, ticket_type, expiration_date, uses_left) VALUES (?, ?, ?, ?) `;
   db.run(query, [user_id, ticket_type, expiration_date, uses_left], function(err) {
     if (err) {
       return res.status(500).json({ error: err.message });
     }
 
+    // Retorna o ingresso criado
     const ticketId = this.lastID;
     db.get('SELECT * FROM tickets WHERE id = ?', [ticketId], (err, ticket) => {
       if (err) {
@@ -150,6 +149,7 @@ app.post('/tickets/:id/validate', (req, res) => {
         });
       });
     } 
+  
     // Valida ingressos daily e annual (baseado na data de expiração)
     else {
       if (ticket.expiration_date) {

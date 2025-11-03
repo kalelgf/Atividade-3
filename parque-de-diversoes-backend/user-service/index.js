@@ -40,8 +40,9 @@ function initDatabase() {
 
 // POST /users - Cria um novo usuário
 app.post('/users', (req, res) => {
-  const { name, email, phone } = req.body;
 
+  const { name, email, phone } = req.body;
+  
   if (!name || !email) {
     return res.status(400).json({ error: 'Nome e email são obrigatórios' });
   }
@@ -49,12 +50,13 @@ app.post('/users', (req, res) => {
   const query = 'INSERT INTO users (name, email, phone) VALUES (?, ?, ?)';
   db.run(query, [name, email, phone], function(err) {
     if (err) {
-      if (err.message.includes('UNIQUE constraint failed')) {
-        return res.status(409).json({ error: 'Email já cadastrado' });
-      }
-      return res.status(500).json({ error: err.message });
+        if (err.message.includes('UNIQUE constraint failed')) {
+            return res.status(409).json({ error: 'Email já cadastrado' });
+        }
+        return res.status(500).json({ error: err.message });
     }
 
+    // Retorna o usuário criado
     const userId = this.lastID;
     db.get('SELECT * FROM users WHERE id = ?', [userId], (err, user) => {
       if (err) {
@@ -87,6 +89,41 @@ app.get('/users', (req, res) => {
       return res.status(500).json({ error: err.message });
     }
     res.json(users);
+  });
+});
+
+// PUT /users/:id - Atualiza um usuário existente
+app.put('/users/:id', (req, res) => {
+  const { id } = req.params;
+  const { name, email, phone } = req.body;
+  const query = 'UPDATE users SET name = ?, email = ?, phone = ? WHERE id = ?';
+  db.run(query, [name, email, phone, id], function(err) {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }
+    if (this.changes === 0) {
+      return res.status(404).json({ error: 'Usuário não encontrado' });
+    }
+    db.get('SELECT * FROM users WHERE id = ?', [id], (err, user) => {
+      if (err) {
+        return res.status(500).json({ error: err.message });
+      }
+      res.json(user);
+    });
+  });
+});
+
+// DELETE /users/:id - Deleta um usuário
+app.delete('/users/:id', (req, res) => {
+  const { id } = req.params;  
+  db.run('DELETE FROM users WHERE id = ?', [id], function(err) {
+    if (err) {
+      return res.status(500).json({ error: err.message });
+    }   
+    if (this.changes === 0) {
+      return res.status(404).json({ error: 'Usuário não encontrado' });
+    }   
+    res.json({ message: 'Usuário deletado com sucesso' });
   });
 });
 
