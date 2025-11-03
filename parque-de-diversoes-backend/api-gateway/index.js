@@ -118,6 +118,11 @@ app.post('/api/tickets', (req, res) => {
   proxyRequest(req, res, SERVICES.ticket, '/tickets', 'POST');
 });
 
+// GET /api/tickets
+app.get('/api/tickets', (req, res) => {
+  proxyRequest(req, res, SERVICES.ticket, `/tickets`, 'GET');
+});
+
 // GET /api/tickets/user/:user_id
 app.get('/api/tickets/user/:user_id', (req, res) => {
   proxyRequest(req, res, SERVICES.ticket, `/tickets/user/${req.params.user_id}`, 'GET');
@@ -126,6 +131,11 @@ app.get('/api/tickets/user/:user_id', (req, res) => {
 // POST /api/tickets/:id/validate
 app.post('/api/tickets/:id/validate', (req, res) => {
   proxyRequest(req, res, SERVICES.ticket, `/tickets/${req.params.id}/validate`, 'POST');
+});
+
+// DELETE /api/users/:id
+app.delete('/api/tickets/:id', (req, res) => {
+  proxyRequest(req, res, SERVICES.ticket, `/tickets/${req.params.id}`, 'DELETE');
 });
 
 // ============== ROTAS DO QUEUE SERVICE ==============

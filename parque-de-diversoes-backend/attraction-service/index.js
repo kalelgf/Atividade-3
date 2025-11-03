@@ -44,16 +44,16 @@ app.post('/attractions', (req, res) => {
   const { name, description, capacity, duration_seconds, is_active } = req.body;
 
   if (!name || !capacity || !duration_seconds) {
-    return res.status(400).json({ 
-      error: 'Nome, capacidade e duração são obrigatórios' 
+    return res.status(400).json({
+      error: 'Nome, capacidade e duração são obrigatórios'
     });
   }
 
   const query = `
-    INSERT INTO attractions (name, description, capacity, duration_seconds, is_active) 
+    INSERT INTO attractions (name, description, capacity, duration_seconds, is_active)
     VALUES (?, ?, ?, ?, ?)
   `;
-  
+
   db.run(query, [name, description, capacity, duration_seconds, is_active !== false], function(err) {
     if (err) {
       return res.status(500).json({ error: err.message });
