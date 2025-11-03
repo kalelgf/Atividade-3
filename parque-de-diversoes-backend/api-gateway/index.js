@@ -79,6 +79,16 @@ app.get('/api/users', (req, res) => {
   proxyRequest(req, res, SERVICES.user, '/users', 'GET');
 });
 
+// PUT /api/users/:id
+app.put('/api/users/:id', (req, res) => {
+  proxyRequest(req, res, SERVICES.user, `/users/${req.params.id}`, 'PUT');
+});
+
+// DELETE /api/users/:id
+app.delete('/api/users/:id', (req, res) => {
+  proxyRequest(req, res, SERVICES.user, `/users/${req.params.id}`, 'DELETE');
+});
+
 // ============== ROTAS DO ATTRACTION SERVICE ==============
 
 // POST /api/attractions
